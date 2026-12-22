@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 08:50 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | Incertitude sur la valeur à mettre dans `<meta charset="">` | Recherche rapide sur internet pour comprendre le rôle de charset, avec ajout `utf-8` après 5 minutes |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -43,7 +43,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule. `thead` et `tbody` sont séparés pour une meilleure structuration sachant que tbody peut être dynamique et donc sans cesse recharger alors que thead est souvent statique de ce fait, il est préférable de les isoler pour un gain de temps et de performance.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
@@ -87,7 +87,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| Ignorance sur la valeur de `meta charset` | Méconnaissance des encodages de caractères | Recherche rapide et ajout de `utf-8` | Retenir que `utf-8` est le standard pour l’encodage du web |
 
 ---
 
