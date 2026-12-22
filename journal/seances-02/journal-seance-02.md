@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 17:10 | 2 | Complétion et Implémentation d’une liste dynamique  dans la page liste.php | Recherche des éléments à mettre devant les \$eq pour le fonctionnement.  | Recherche approfondie sur les éléments à mettre devant les \$eq et de la compréhension de la fonction e. |
 | 19:30 | 3 | Création de la page `formulaire.php` avec récupération et validation des données POST, vérification du paramètre d'URL, enregistrement du prêt dans la base de données et redirection après validation. | Difficulté à comprendre le traitement des données POST, la validation des champs et la gestion des transactions PDO. | Recherche dans la documentation PHP sur `$_POST`, PDO et les transactions. Pour vérifier le paramètre d'URL, découverte de `filter_var()`, ce qui a permis de |
 | 21:05 | 4 | Création de `detail.php` avec affichage des informations et de l'historique des prêts, gestion des erreurs 404 et bouton d'emprunt conditionne | Aucune grâce au bases de l’exercices précédents | Aucune |
-|  | 5 |  |  |  |
+| 21:15 | 5 | Création de `inc/header.php` et `inc/footer.php` pour factoriser les éléments HTML communs, avec gestion du titre dynamique et des liens actifs de la navigation. | Difficulté à rendre le header réutilisable sans dupliquer le code, notamment pour adapter le titre et le lien actif selon la page, ainsi qu'à connaître les bonnes pratiques de sécurité et d'accessibilité. | Utilisation de `include` avec `__DIR__`, des variables `$titrePage` et `$pageActive`, de l'opérateur ternaire pour gérer `active` et `aria-current="page"`, ainsi que de `htmlspecialchars()` pour sécuriser l'affichage du titre. |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -55,9 +55,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 > Réponse : Il nous redirige simplement vers la page de la liste des équipements, sans réenregistrer les données. Par contre, sans redirection, il est possible de répéter l'opération une seconde fois lors de l'actualisation. Mais si l'équipement est déjà prêté, la nouvelle tentative d'enregistrement échouera.  
 > 
 
-**Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
-
-> Réponse :
+**Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**  
+> Réponse : Il y avait 28 lignes partagé entre mes pages avant factorisation. La différence est que `include` génère un avertissement si le fichier est introuvable mais `require` provoque une erreur fatale et arrête l'exécution.  La fragilité dans le partage de variable entre fichier est le risque de variables non définies ou de conflits de noms si elles ne sont pas correctement initialisées avant l'inclusion. 
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -134,8 +133,45 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Relecture du code PHP et vérification de la récupération des champs `emprunteur`, `email`, `equipement`, `date_sortie` et `date_retour` avec `$_POST`.  
 - **Apprentissage** (une phrase, avec vos mots) : J'ai appris à récupérer les données envoyées par un formulaire avec `$_POST` et à utiliser `??` pour éviter les erreurs lorsque certaines valeurs sont absentes.
 
+### Échange n° 4
 
-###  
+- **Partie / niveau** : 4, niveau 2  
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes, tentative de déplacer le code HTML commun dans `header.php` et `footer.php`. Le code a été déplacé, mais je ne savais pas encore comment rendre le titre et la navigation dynamiques.  
+- **Prompt envoyé** : Comment séparer les éléments communs de mes pages PHP dans `header.php` et `footer.php` ? Quelles sont les bonnes pratiques pour les réutiliser avec `include` ou `require` ?  
+- **Réponse retenue** (résumé) : Utiliser `include` ou `require` pour intégrer les fichiers communs dans chaque page. Définir les variables nécessaires avant l'inclusion de `header.php` pour personnaliser son contenu.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Vérification de l'inclusion des deux fichiers dans plusieurs pages et de l'affichage des éléments communs.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris à centraliser les parties communes de mes pages PHP pour éviter de répéter le même code.  
+  
+
+
+### Échange n° 5
+
+- **Partie / niveau** : 4, niveau 2  
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes, tentative de rendre le titre et le lien actif de la navbar différents selon la page, sans dupliquer le header.  
+- **Prompt envoyé** : Comment rendre dynamiques le titre d'une page et les liens actifs d'une navbar Bootstrap partagée entre plusieurs pages PHP ?  
+- **Réponse retenue** (résumé) : Définir `$titrePage` et `$pageActive` dans chaque page avant l'inclusion du header. Utiliser l'opérateur ternaire pour ajouter conditionnellement la classe `active` et l'attribut `aria-current="page"` au lien correspondant.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Navigation entre les différentes pages et vérification du titre, de la classe `active` et de l'attribut `aria-current="page"`.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris à utiliser des variables PHP et l'opérateur ternaire pour adapter automatiquement le titre et la navigation à la page consultée.
+
+### Échange n° 6
+
+- **Partie / niveau** : 3, niveau 2
+
+- ### **Partie / niveau** : Sécurité et bonnes pratiques PHP, niveau 2
+
+- ### **Essai seul avant le prompt** (durée, résultat) : 5 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.
+
+- ### **Prompt envoyé** : Quelles sont les bonnes pratiques de sécurité et d'accessibilité à respecter lorsqu'on affiche des variables PHP dans un header partagé, notamment avec `htmlspecialchars()` et `aria-current="page"` ?
+
+- ### **Réponse retenue** (résumé) : Utiliser `htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8')` pour sécuriser l'affichage du titre dynamique. Utiliser `aria-current="page"` uniquement sur le lien correspondant à la page actuelle afin d'améliorer l'accessibilité.
+
+- ### **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.
+
+- ### **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Consultation de la documentation PHP et vérification du code HTML généré pour le titre et les liens de navigation.
+
+- ### **Apprentissage** (une phrase, avec vos mots) : J'ai appris à sécuriser l'affichage des données dynamiques avec `htmlspecialchars()` et à améliorer l'accessibilité de la navigation avec `aria-current`.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
