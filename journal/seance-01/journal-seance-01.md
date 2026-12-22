@@ -32,8 +32,8 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-| 08:50 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | Incertitude sur la valeur à mettre dans `<meta charset="">` | Recherche rapide sur internet pour comprendre le rôle de charset, avec ajout `utf-8` après 5 minutes |
-|  | 2 |  |  |  |
+| 09:00 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | Incertitude sur la valeur à mettre dans `<meta charset="">` | Recherche rapide sur internet pour comprendre le rôle de charset, avec ajout `utf-8` après 5 minutes |
+| 09:15 | 2 | Squelette `formulaire.html` complété, attributs ajoutés et validation native testée | Aucune difficulté majeure, les concepts étaient clairs | Complétion direct du formulaire avec les tests demandés |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse : 
+> Réponse : La différence entre  **`id`** et **`name`**, est le fait que id est l’identifiant unique enregistré dans la base de donnée tandis que name est le nom de chaque article pouvant être commun pour plusieurs d’entre eux. Ainsi, PHP se servira de id car contrairement à name, il est unique donc facilement identifiable.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -88,6 +88,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
 | Ignorance sur la valeur de `meta charset` | Méconnaissance des encodages de caractères | Recherche rapide et ajout de `utf-8` | Retenir que `utf-8` est le standard pour l’encodage du web |
+| Balise invalides | Absence d’attributs sur certains balises | Completions des attributs | Toujours compléter dans la balise les bons attributs |
 
 ---
 
