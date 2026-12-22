@@ -4,7 +4,7 @@
 | :---- | :---- |
 | **Numéro ETU** | ETU002552 |
 | **Nom et prénom** | RAMILISON Malko Tsilavo |
-| **Date** | 21/12/2026 |
+| **Date** | 22/12/2026 |
 | **Durée réelle** | 2 heures 20 minutes |
 | **Dépôt public** | [https\://github.com/Malko-Tsilavo/m1-pret-materiel.git](https://github.com/Malko-Tsilavo/m1-pret-materiel.git) |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
