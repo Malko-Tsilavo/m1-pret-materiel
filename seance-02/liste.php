@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,13 +10,18 @@
     <link href="css/style.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
+<?php
+    require __DIR__ . '/inc/db.php';
 
+    $pdo         = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 
 <body>
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
-                <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+                <a class="navbar-brand" href="index.php">Prêt de matériel</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
                     aria-controls="navbarMenu" aria-expanded="false" aria-label="Ouvrir la navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -24,13 +30,13 @@
                 <div class="collapse navbar-collapse" id="navbarMenu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Accueil</a>
+                            <a class="nav-link" href="index.php">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+                            <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                         </li>
                         <li class="nav-item mt-2">
                             <button class="btn btn-outline-light btn-sm" id="themeToggle">Mode sombre</button>
@@ -55,30 +61,43 @@
                     </tr>
                 </thead>
                 <tbody>
+                <?php if (empty($equipements)): ?>
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                    Aucun équipement
+                    </td>
+                </tr>
+                <?php else: ?>
+                    <?php foreach ($equipements as $eq): ?>
                     <tr>
-                        <td>VP-001</td>
-                        <td>Vidéoprojecteur</td>
-                        <td><span class="badge bg-success">Disponible</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
+                        <td><?php echo e($eq['reference']) ?></td>
+                        <td><?php echo e($eq['designation']) ?></td>
+                        <td>
+                            <?php
+                                if ($eq['etat'] === 'Disponible') {
+                                    $couleur = 'bg-success';
+                                } elseif ($eq['etat'] === 'Prêté') {
+                                    $couleur = 'bg-warning';
+                                } elseif ($eq['etat'] === 'En panne') {
+                                    $couleur = 'bg-danger';
+                                } else {
+                                    $couleur = 'bg-secondary';
+                                }
+                            ?>
+
+                            <span class="badge <?php echo $couleur ?>">
+                                <?php echo e($eq['etat']) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary"
+                            href="detail.php?id=<?php echo (int) $eq['id'] ?>">
+                            Voir
+                            </a>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>VP-002</td>
-                        <td>Caméra</td>
-                        <td><span class="badge bg-warning text-dark">Prêté</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-                    </tr>
-                    <tr>
-                        <td>VP-003</td>
-                        <td>Batterie d'alimentation</td>
-                        <td><span class="badge bg-danger">En panne</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-                    </tr>
-                    <tr>
-                        <td>VP-004</td>
-                        <td>Disque de stockage</td>
-                        <td><span class="badge bg-warning text-dark">Prêté</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-                    </tr>
+                        <?php endforeach; ?>
+                        <?php endif; ?>
                 </tbody>
             </table>
         </div>

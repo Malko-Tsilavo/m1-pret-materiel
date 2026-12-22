@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 16:20 | 1 | Complétion du schéma.sql, db.php, init.php | Difficulté dans la partie db.php et init.php n’étant pas familier avec PDO | Documentation approfondie sur PDO de l’établissement de connection et de ces différentes utilisations |
-|  | 2 |  |  |  |
+| 17:10 | 2 | Complétion et Implémentation d’une liste dynamique  dans la page liste.php | Recherche des éléments à mettre devant les \$eq pour le fonctionnement.  | Recherche approfondie sur les éléments à mettre devant les \$eq et de la compréhension de la fonction e. |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -47,7 +47,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Il n’ y a aucune différence entre **`<?= ... ?>`** et **`<?php echo ... ?>`** car il affiche tous les 2 le résultat car **`<?= ... ?>`** est un raccourci ou une version plus courte de **`<?php echo ... ?>`**. On ajoute **`(int)`** devant **`$eq['id']`** pour effectuer un cast car la valeur est récupérée en chaine de caractère et non un entier numérique.  
+> 
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
