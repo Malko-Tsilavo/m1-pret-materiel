@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 09:15 | 2 | Squelette `formulaire.html` complété, attributs ajoutés et validation native testée | Aucune difficulté majeure, les concepts étaient clairs | Complétion direct du formulaire avec les tests demandés |
 | 09:30 | 3 | Habillage bootstrap de `liste.html` complété selon les consignes donné | Difficulté dans la partie responsive du navbar et de la mises en place du toggle permettant d’ouvrir et fermer | En ajoutant lg au navbar-expand elle a permis l'adaptation au responsive sur mobile et des recherches plus poussé via l’ia sur la façon d’utiliser le toggle  |
 | 10:00 | 3 | Habillage bootstrap de `formulaire.html` complété selon les consignes donné | Difficulté dans l’alignement des dates sur une même ligne malgré l’utilisation de col-6 | Après lecture et test insisté découverte de l’oublie de row dans un col |
-|  | 4 |  |  |  |
+| 10:54 | 4 | Test du responsive des pages `formulaire.html et liste.html` | Aucune difficulté majeure grâce au temps passé sur l’exercice 3 | Les pages sont bien responsive  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -52,7 +52,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Elle se replie à la largeur 992 et c’est la classe **`navbar-expand-lg`**  
+> qui commande cette partie particulièrement grâce à la propriété lg permettant d’étirer jusqu’au breakpoint.
 
 ---
 
