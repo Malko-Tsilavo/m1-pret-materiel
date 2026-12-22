@@ -1,3 +1,38 @@
+
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+if ($id === false || $id === null || $id <= 0) {
+    http_response_code(404);
+    exit('Erreur 404 : équipement introuvable.');
+}
+
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+$stmt->execute([$id]);
+$equipement = $stmt->fetch();
+
+if (!$equipement) {
+    http_response_code(404);
+    exit('Erreur 404 : équipement introuvable.');
+}
+
+$stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+$stmt->execute([$id]);
+$prets = $stmt->fetchAll();
+
+if ($equipement['etat'] === 'Disponible') {
+    $couleur = 'bg-success';
+} elseif ($equipement['etat'] === 'Prêté') {
+    $couleur = 'bg-warning text-dark';
+} elseif ($equipement['etat'] === 'En panne') {
+    $couleur = 'bg-danger';
+} else {
+    $couleur = 'bg-secondary';
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -14,22 +49,21 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
-                <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+                <a class="navbar-brand" href="index.php">Prêt de matériel</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
                     aria-controls="navbarMenu" aria-expanded="false" aria-label="Ouvrir la navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
                 <div class="collapse navbar-collapse" id="navbarMenu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Accueil</a>
+                            <a class="nav-link" href="index.php">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="liste.html">Équipements</a>
+                            <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                         </li>
                         <li class="nav-item mt-2">
                             <button class="btn btn-outline-light btn-sm" id="themeToggle">Mode sombre</button>
@@ -41,41 +75,46 @@
     </header>
 
     <main class="container mt-5">
-        <a href="liste.html" class="text-decoration-none mb-3 d-inline-block">← Retour à la liste</a>
+        <a href="liste.php" class="text-decoration-none mb-3 d-inline-block">← Retour à la liste</a>
 
         <div class="card mb-4">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center gap-2">
-                    <h2 class="card-title h4 mb-0">VP-001 · Vidéoprojecteur</h2>
-                    <span class="badge bg-success">Disponible</span>
+                    <h2 class="card-title h4 mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h2>
+                    <span class="badge <?= $couleur ?>"><?= e($equipement['etat']) ?></span>
                 </div>
-                <p class="text-muted mt-2 mb-3">Salle B12 · acheté en 2023</p>
-                <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+                <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary mt-3" <?= $equipement['etat'] !== 'Disponible' ? 'hidden' : '' ?>>Emprunter</a>
             </div>
         </div>
 
         <h3 class="h5 mb-3">Historique des prêts</h3>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col">Nom</th>
-                    <th scope="col">Date début emprunt</th>
-                    <th scope="col">Date fin emprunt</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Rakoto</td>
-                    <td>12/11/2023</td>
-                    <td>14/11/2023</td>
-                </tr>
-                <tr>
-                    <td>Rasoa</td>
-                    <td>03/11/2023</td>
-                    <td>05/11/2023</td>
-                </tr>
-            </tbody>
-        </table>
+
+        <?php if (empty($prets)): ?>
+            <div class="alert alert-info">Aucun prêt enregistré pour cet équipement.</div>
+        <?php else: ?>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nom</th>
+                            <th scope="col">Date début emprunt</th>
+                            <th scope="col">Date retour prévu</th>
+                            <th scope="col">Date retour effective</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($prets as $pret): ?>
+                            <tr>
+                                <td><?= e($pret['emprunteur']) ?></td>
+                                <td><?= e($pret['date_sortie']) ?></td>
+                                <td><?= e($pret['date_retour_prevue']) ?></td>
+                                <td><?= $pret['date_retour_effective'] ? e($pret['date_retour_effective']) : 'Non retourné' ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
     </main>
 
     <footer class="border-top text-center text-muted py-3">
@@ -96,7 +135,5 @@
             }
         });
     </script>
-
 </body>
-
 </html>

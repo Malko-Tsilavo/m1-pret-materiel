@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:20 | 1 | Complétion du schéma.sql, db.php, init.php | Difficulté dans la partie db.php et init.php n’étant pas familier avec PDO | Documentation approfondie sur PDO de l’établissement de connection et de ces différentes utilisations |
 | 17:10 | 2 | Complétion et Implémentation d’une liste dynamique  dans la page liste.php | Recherche des éléments à mettre devant les \$eq pour le fonctionnement.  | Recherche approfondie sur les éléments à mettre devant les \$eq et de la compréhension de la fonction e. |
 | 19:30 | 3 | Création de la page `formulaire.php` avec récupération et validation des données POST, vérification du paramètre d'URL, enregistrement du prêt dans la base de données et redirection après validation. | Difficulté à comprendre le traitement des données POST, la validation des champs et la gestion des transactions PDO. | Recherche dans la documentation PHP sur `$_POST`, PDO et les transactions. Pour vérifier le paramètre d'URL, découverte de `filter_var()`, ce qui a permis de |
-|  | 4 |  |  |  |
+| 21:05 | 4 | Création de `detail.php` avec affichage des informations et de l'historique des prêts, gestion des erreurs 404 et bouton d'emprunt conditionne | Aucune grâce au bases de l’exercices précédents | Aucune |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
