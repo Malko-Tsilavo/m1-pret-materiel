@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:30 | 3 | Création de la page `formulaire.php` avec récupération et validation des données POST, vérification du paramètre d'URL, enregistrement du prêt dans la base de données et redirection après validation. | Difficulté à comprendre le traitement des données POST, la validation des champs et la gestion des transactions PDO. | Recherche dans la documentation PHP sur `$_POST`, PDO et les transactions. Pour vérifier le paramètre d'URL, découverte de `filter_var()`, ce qui a permis de |
 | 21:05 | 4 | Création de `detail.php` avec affichage des informations et de l'historique des prêts, gestion des erreurs 404 et bouton d'emprunt conditionne | Aucune grâce au bases de l’exercices précédents | Aucune |
 | 21:15 | 5 | Création de `inc/header.php` et `inc/footer.php` pour factoriser les éléments HTML communs, avec gestion du titre dynamique et des liens actifs de la navigation. | Difficulté à rendre le header réutilisable sans dupliquer le code, notamment pour adapter le titre et le lien actif selon la page, ainsi qu'à connaître les bonnes pratiques de sécurité et d'accessibilité. | Utilisation de `include` avec `__DIR__`, des variables `$titrePage` et `$pageActive`, de l'opérateur ternaire pour gérer `active` et `aria-current="page"`, ainsi que de `htmlspecialchars()` pour sécuriser l'affichage du titre. |
-|  | 6 |  |  |  |
+| 23:10 | 6 | Test de fails de sécurité XMS et injection sql avec ajout de barre de recherche pour désignation équipements | Aucune difficulté | Aucune |
 |  | 7 |  |  |  |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, une requête préparée car même si elle protège des injection sql elle est inutile contre les attaques XSS. Elles ne sont pas interchangeable, la requête préparée protège les requêtes SQL, tandis que `htmlspecialchars()` sécurise l'affichage des données dans le HTML.
 
 ---
 
@@ -82,18 +82,37 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Expérience A : injection SQL
 
 - **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+  $sql="SELECT*FROMequipementsWHEREdesignation='$q' ORDER BY reference";
 
-### Expérience B : faille XSS
+- **Recherche normale** (valeur saisie et résultat) :  
+  Valeur saisie : `Caméra`. Résultat : seul l'équipement « Caméra » est affiché.   
+    
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
+  tous les équipements sont affichés, car la condition `'1'='1'` est toujours vraie et contourne le filtre sur la désignation.   
+    
+- **Correction appliquée** (copiez la ligne de code) :  
+  \$stmt \= \$pdo-\>prepare('SELECT \* FROM equipements WHERE designation LIKE ? ORDER BY reference')  
+    
+- **Résultat après correction** :  
+  La recherche normale fonctionne toujours. La saisie `' OR '1'='1` est traitée comme une simple valeur de recherche et ne permet plus d'afficher tous les équipements. 
+
+### Expérience B : faille XS
 
 - **Ligne de code sans échappement** :  
+  \<?= \$pret\['emprunteur'\] ?\>
+
 - **Valeur enregistrée** :  
+  \<script\>alert('XSS')\</script\>  
+-   
 - **Comportement observé dans la page** :  
+  Une fenêtre JavaScript affichant « XSS » apparaît lors de l'ouverture de la page de détail de l'équipement.   
+    
 - **Explication** :  
-- **Correction appliquée et résultat** :
+  Le navigateur interprète la valeur enregistrée comme du code JavaScript, car elle est affichée directement sans échappement HTML. 
+
+- **Correction appliquée et résultat** :  
+  \<?= e(\$pret\['emprunteur'\]) ?\>  
+  La fonction `e()` utilise `htmlspecialchars()`. Le script est désormais affiché comme du texte et n'est plus exécuté. 
 
 ---
 
@@ -157,21 +176,29 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 6
 
+- **Partie / niveau** : 4, niveau 2  
+- **Essai seul avant le prompt** (durée, résultat) : 5 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.  
+- **Prompt envoyé** : Quelles sont les bonnes pratiques de sécurité et d'accessibilité à respecter lorsqu'on affiche des variables PHP dans un header partagé, notamment avec `htmlspecialchars()` et `aria-current="page"` ?  
+- **Réponse retenue** (résumé) : Utiliser `htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8')` pour sécuriser l'affichage du titre dynamique. Utiliser `aria-current="page"` uniquement sur le lien correspondant à la page actuelle afin d'améliorer l'accessibilité.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Consultation de la documentation PHP et vérification du code HTML généré pour le titre et les liens de navigation.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris à sécuriser l'affichage des données dynamiques avec `htmlspecialchars()` et à améliorer l'accessibilité de la navigation avec `aria-current`.
+
+### Échange n° 6
+
 - **Partie / niveau** : 3, niveau 2
 
-- ### **Partie / niveau** : Sécurité et bonnes pratiques PHP, niveau 2
+-  **Essai seul avant le prompt** (durée, résultat) : 5 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.
 
-- ### **Essai seul avant le prompt** (durée, résultat) : 5 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.
+-  **Prompt envoyé** : Quelles sont les bonnes pratiques de sécurité et d'accessibilité à respecter lorsqu'on affiche des variables PHP dans un header partagé, notamment avec `htmlspecialchars()` et `aria-current="page"` ?
 
-- ### **Prompt envoyé** : Quelles sont les bonnes pratiques de sécurité et d'accessibilité à respecter lorsqu'on affiche des variables PHP dans un header partagé, notamment avec `htmlspecialchars()` et `aria-current="page"` ?
+-  **Réponse retenue** (résumé) : Utiliser `htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8')` pour sécuriser l'affichage du titre dynamique. Utiliser `aria-current="page"` uniquement sur le lien correspondant à la page actuelle afin d'améliorer l'accessibilité.
 
-- ### **Réponse retenue** (résumé) : Utiliser `htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8')` pour sécuriser l'affichage du titre dynamique. Utiliser `aria-current="page"` uniquement sur le lien correspondant à la page actuelle afin d'améliorer l'accessibilité.
+-  **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.
 
-- ### **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.
+-  **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Consultation de la documentation PHP et vérification du code HTML généré pour le titre et les liens de navigation.
 
-- ### **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Consultation de la documentation PHP et vérification du code HTML généré pour le titre et les liens de navigation.
-
-- ### **Apprentissage** (une phrase, avec vos mots) : J'ai appris à sécuriser l'affichage des données dynamiques avec `htmlspecialchars()` et à améliorer l'accessibilité de la navigation avec `aria-current`.
+-  **Apprentissage** (une phrase, avec vos mots) : J'ai appris à sécuriser l'affichage des données dynamiques avec `htmlspecialchars()` et à améliorer l'accessibilité de la navigation avec `aria-current`.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

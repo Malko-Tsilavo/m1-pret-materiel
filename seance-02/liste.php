@@ -1,15 +1,26 @@
-
-<?php
+﻿<?php
     require __DIR__ . '/inc/db.php';
 
-    $pdo         = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    $pdo = connecter();
+    $q = trim($_GET['q'] ?? '');
+
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
+    $stmt->execute(['%' . $q . '%']);
+    $equipements = $stmt->fetchAll();
 ?>
 
 <?php $pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; include __DIR__ . '/inc/header.php'; ?>
 
     <main class="container mt-5">
         <h2 class="mb-4">Équipements</h2>
+
+        <form method="GET" action="liste.php" class="mb-4">
+            <div class="input-group">
+                <input type="search" name="q" class="form-control" placeholder="Rechercher un équipement..." value="<?= e($q) ?>">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </div>
+        </form>
+
         <div class="table-responsive">
             <table class="table table-striped">
                 <thead class="table-dark">
@@ -24,7 +35,7 @@
                 <?php if (empty($equipements)): ?>
                 <tr>
                     <td colspan="4" class="text-center text-muted">
-                    Aucun équipement
+                        Aucun équipement
                     </td>
                 </tr>
                 <?php else: ?>
@@ -52,16 +63,26 @@
                         <td>
                             <a class="btn btn-sm btn-outline-primary"
                             href="detail.php?id=<?php echo (int) $eq['id'] ?>">
-                            Voir
+                                Voir
                             </a>
                         </td>
                     </tr>
-                        <?php endforeach; ?>
-                        <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php endif; ?>
                 </tbody>
             </table>
         </div>
     </main>
 
+<?php include __DIR__ . '/inc/footer.php'; ?>
+$sql = "SELECT * FROM equipements WHERE designation = '$q' ORDER BY reference";
 
-    <?php include __DIR__ . '/inc/footer.php'; ?>
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference')
+
+<?= $pret['emprunteur'] ?>
+
+<script>alert('XSS')</script>
+
+<?= e($pret['emprunteur']) ?>
+
+<?= $pret['emprunteur'] ?>
