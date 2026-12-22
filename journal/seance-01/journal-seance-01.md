@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002552 |
 | **Nom et prénom** | RAMILISON Malko Tsilavo |
 | **Date** | 21/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 2 heures 20 minutes |
 | **Dépôt public** | [https\://github.com/Malko-Tsilavo/m1-pret-materiel.git](https://github.com/Malko-Tsilavo/m1-pret-materiel.git) |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | Fin de séances 1 à 12:26 |
 
 ---
 
@@ -95,45 +95,76 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
-**1\. Quatre balises sémantiques de structure et leur rôle**
+**1\. Quatre balises sémantiques de structure et leur rôle**  
+`header` : représente l'en-tête d'une page ou d'une section.  
+`nav` : contient les liens de navigation.  
+`main` : contient le contenu principal de la page.  
+`footer` : représente le pied de page avec les informations complémentaires.
 
-**2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+**2\. Pourquoi associer `label` et champ avec `for` et `id` ?**  
+Cela permet de lier le libellé au champ correspondant afin d'indiquer précisément l'information attendue, tout en conservant ce lien quelle que soit la mise en page.
 
-**3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+**3\. Effet de `col-md-6` à 500 px, puis à 900 px**  
+**500px :** le champ occupe toute la largeur disponible  
+**900px :** le champ occupe la moitié de la largeur
 
-**4\. Différence entre `container` et `container-fluid`**
+**4\. Différence entre `container` et `container-fluid`**  
+`container` : possède une largeur maximale qui varie selon la taille de l'écran et centre le contenu.  
+`container-fluid` : occupe toujours 100 % de la largeur disponible.
 
-**5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
+**5\. Priorité entre `style.css` et Bootstrap pour une même propriété**  
+En général, ce sera la dernière à avoir été déclaré qui l’emporte sauf si on utilise certaines propriétés comme important dans css qui prime sur bootstrap.
 
-**6\. Intérêt et coût d'un framework CSS**
+**6\. Intérêt et coût d'un framework CSS**  
+**Intérêts :**
+
+* Accélère le développement.  
+* Fournit des composants et des classes CSS déjà prêts.  
+* Facilite la création de pages responsives.
+
+**Coûts :**
+
+* Augmente le poids des fichiers chargés.  
+* Nécessite d'apprendre ses conventions et classes.
 
 ---
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** : 
+
+
+  J'ai étudié les bases de **Bootstrap 5.3**, notamment le système de grille (`container`, `row`, `col`), les breakpoints et les espacements (`margin`, `padding`, `gap`). J'ai également découvert les Navbar responsives, y compris les menus déroulants et le menu hamburger.
+
+    
 - **Une notion encore floue** :  
+  	Encore du travail malgré tout sur le responsive d’un site  
+  	  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Question à poser en début de séance 2** :
+  Aucun  
+    
+- **Part du travail assistée par l'IA** (estimation en %) : 30%  
+    
+- **Question à poser en début de séance 2** :  
+  Aucun
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | X |
+| Formulaire HTML | ☐ | ☐ | ☐ | X |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | X | ☐ |
+| Grille Bootstrap | ☐ | ☐ | X | ☐ |
+| Tests responsive | ☐ | ☐ | X | ☐ |
 
 ---
 
 ## 8\. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public  
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
-- [ ] Sources placées dans `seance-01/`, commits poussés  
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-01/` du dépôt public  
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
+- [x] Sources placées dans `seance-01/`, commits poussés  
+- [x] Tag `seance-01` créé et poussé
