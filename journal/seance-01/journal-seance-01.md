@@ -34,7 +34,8 @@ Une ligne par étape, remplie pendant le travail.
 | :---- | :---- | :---- | :---- | :---- |
 | 09:00 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | Incertitude sur la valeur à mettre dans `<meta charset="">` | Recherche rapide sur internet pour comprendre le rôle de charset, avec ajout `utf-8` après 5 minutes |
 | 09:15 | 2 | Squelette `formulaire.html` complété, attributs ajoutés et validation native testée | Aucune difficulté majeure, les concepts étaient clairs | Complétion direct du formulaire avec les tests demandés |
-|  | 3 |  |  |  |
+| 09:30 | 3 | Habillage bootstrap de `liste.html` complété selon les consignes donné | Difficulté dans la partie responsive du navbar et de la mises en place du toggle permettant d’ouvrir et fermer | En ajoutant lg au navbar-expand elle a permis l'adaptation au responsive sur mobile et des recherches plus poussé via l’ia sur la façon d’utiliser le toggle  |
+| 10:00 | 3 | Habillage bootstrap de `formulaire.html` complété selon les consignes donné | Difficulté dans l’alignement des dates sur une même ligne malgré l’utilisation de col-6 | Après lecture et test insisté découverte de l’oublie de row dans un col |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -59,15 +60,14 @@ Une ligne par étape, remplie pendant le travail.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
+- **Partie / niveau** : 3 – Navbar responsive et toggle Bootstrap.  
+- **Essai seul avant le prompt** (durée, résultat) : 15 minutes, difficulté à rendre la navbar responsive et à faire fonctionner correctement le bouton toggle.  
+- **Prompt envoyé** : Comment rendre une navbar Bootstrap responsive et mettre en place un toggle permettant d'ouvrir et de fermer le menu sur mobile ?  
+- **Réponse retenue** (résumé) : Utilisation de `navbar-expand-lg` pour définir le seuil de déploiement de la navigation et de `navbar-toggler` avec `collapse navbar-collapse` pour gérer l'ouverture et la fermeture du menu.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée. Utilisation de `navbar-expand-lg` à la place de `navbar-expand` pour le problème expansive et explication beaucoup plus détaillé sur `navbar-toggler` avec `collapse` et comment lié les liens de la navbar avec un exemple pour illustrer son utilisation   
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Test de la navbar dans le navigateur en réduisant la largeur de l'écran pour vérifier le fonctionnement du menu toggle.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris que `navbar-expand-lg` était beaucoup plus approprié pour une meilleur expansive d’une navbar et que `data-bs-toggle="collapse"` et `data-bs-target="#navbarMenu"`, permettent d’ouvrir et de refermer les différents liens en ciblant avec  l'`id="navbarMenu"`. 
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
-- **Apprentissage** (une phrase, avec vos mots) :
 
 ### Échange n° 2
 
@@ -89,6 +89,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 | :---- | :---- | :---- | :---- |
 | Ignorance sur la valeur de `meta charset` | Méconnaissance des encodages de caractères | Recherche rapide et ajout de `utf-8` | Retenir que `utf-8` est le standard pour l’encodage du web |
 | Balise invalides | Absence d’attributs sur certains balises | Completions des attributs | Toujours compléter dans la balise les bons attributs |
+| Difficulté à rendre la navbar responsive et à mettre en place le toggle d'ouverture et de fermeture | Mauvaise compréhension de `navbar-expand` et du fonctionnement du toggle Bootstrap | Ajout de `navbar-expand-lg` et recherches approfondies sur l'utilisation du toggle | Bien comprendre les classes responsives de Bootstrap et le fonctionnement de `navbar-toggler` avec `collapse` |
+| Difficulté à aligner les deux champs de date sur une même ligne malgré l'utilisation de `col-6` | Oubli de la classe `row` pour organiser correctement les colonnes | Ajout de `row` autour des deux colonnes contenant les champs de date | Toujours placer les colonnes Bootstrap (`col-*`) dans une ligne (`row`) pour respecter le système de grille |
 
 ---
 
