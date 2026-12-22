@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 16:20 | 1 | Complétion du schéma.sql, db.php, init.php | Difficulté dans la partie db.php et init.php n’étant pas familier avec PDO | Documentation approfondie sur PDO de l’établissement de connection et de ces différentes utilisations |
 | 17:10 | 2 | Complétion et Implémentation d’une liste dynamique  dans la page liste.php | Recherche des éléments à mettre devant les \$eq pour le fonctionnement.  | Recherche approfondie sur les éléments à mettre devant les \$eq et de la compréhension de la fonction e. |
-|  | 3 |  |  |  |
+| 19:30 | 3 | Création de la page `formulaire.php` avec récupération et validation des données POST, vérification du paramètre d'URL, enregistrement du prêt dans la base de données et redirection après validation. | Difficulté à comprendre le traitement des données POST, la validation des champs et la gestion des transactions PDO. | Recherche dans la documentation PHP sur `$_POST`, PDO et les transactions. Pour vérifier le paramètre d'URL, découverte de `filter_var()`, ce qui a permis de |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -47,12 +47,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse : Il n’ y a aucune différence entre **`<?= ... ?>`** et **`<?php echo ... ?>`** car il affiche tous les 2 le résultat car **`<?= ... ?>`** est un raccourci ou une version plus courte de **`<?php echo ... ?>`**. On ajoute **`(int)`** devant **`$eq['id']`** pour effectuer un cast car la valeur est récupérée en chaine de caractère et non un entier numérique.  
+> Réponse : Il n’ y a aucune différence entre **`<?= ... ?>`** et **`<?php echo ... ?>`** car il affiche tous les 2 le résultat car **`<?= ... ?>`** est un raccourci ou une version plus courte de **`<?php echo ... ?>`**. On ajoute **`(int)`** devant **`$eq['id']`** pour effectuer un cast car la valeur est récupérée en chaine de caractère et non un entier numérique  
 > 
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Il nous redirige simplement vers la page de la liste des équipements, sans réenregistrer les données. Par contre, sans redirection, il est possible de répéter l'opération une seconde fois lors de l'actualisation. Mais si l'équipement est déjà prêté, la nouvelle tentative d'enregistrement échouera.  
+> 
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -68,12 +69,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Formulaire vide | Un message d'erreur s'affiche pour les champs obligatoires. Aucun prêt n'est enregistré. | Oui |
+| E-mail invalide | Un message d'erreur indique que l'adresse e-mail est invalide. Aucun prêt n'est enregistré. | Oui |
+| Retour antérieur à la sortie | Un message d'erreur indique que la date de retour doit être postérieure ou égale à la date de sortie. Aucun prêt n'est enregistré. | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Le prêt est enregistré dans la base de données et l'état de l'équipement passe à « Prêté ». | Oui |
+| Actualisation (F5) après enregistrement | La redirection nous renvoie vers la liste des équipements. L'actualisation ne répète pas l'enregistrement. Sans redirection, le navigateur pourrait proposer de renvoyer le formulaire. | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Même en modifiant la valeur du champ, le serveur vérifie la disponibilité de l'équipement. L'enregistrement échoue si celui-ci est déjà prêté. | Oui |
 
 ---
 
@@ -103,23 +104,38 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : 3, niveau 2  
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes, recherche non concluante sur le navigateur malgré le temps passé.  
+- **Prompt envoyé** : Comment récupérer la valeur d’un paramètre d'URL avec PHP ?  
+- **Réponse retenue** (résumé) : Utiliser `filter_input(INPUT_GET, 'equipement', FILTER_VALIDATE_INT)` pour récupérer et valider un paramètre entier transmis dans l'URL. Prévoir une valeur par défaut si le paramètre est absent ou invalide.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Relecture du code PHP et vérification de l'utilisation de `filter_input()`, ainsi que du paramètre `equipement` dans l'URL, par exemple `formulaire.php?equipement=3`.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris à récupérer un paramètre d'URL en PHP avec `filter_input()`, et à vérifier sa valeur avant de l'utiliser dans mon application.
+
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Partie / niveau** : 3, niveau 2  
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes, recherche non concluante sur le navigateur malgré le temps passé.  
+- **Prompt envoyé** : Comment effectuer le traitement d'un POST dans la même page que le formulaire ?  
+- **Réponse retenue** (résumé) : Vérifier la méthode de la requête avec `$_SERVER['REQUEST_METHOD'] === 'POST'` pour distinguer l'affichage du formulaire et le traitement de son envoi dans le même fichier PHP.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Relecture du code PHP et vérification de la condition `$_SERVER['REQUEST_METHOD']` lors de l'envoi du formulaire.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris à utiliser la méthode HTTP de la requête pour traiter les données du formulaire dans le même fichier PHP.
+
+
+### Échange n° 3
+
+- **Partie / niveau** : 3, niveau 2  
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes, recherche non concluante sur le navigateur malgré le temps passé.  
+- **Prompt envoyé** : Comment récupérer les valeurs des champs d'un formulaire en PHP ?  
+- **Réponse retenue** (résumé) : Utiliser `$_POST` pour récupérer les valeurs envoyées par un formulaire avec `method="post"`. L'opérateur `??` permet de prévoir une valeur par défaut lorsque le champ n'existe pas.  
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Relecture du code PHP et vérification de la récupération des champs `emprunteur`, `email`, `equipement`, `date_sortie` et `date_retour` avec `$_POST`.  
+- **Apprentissage** (une phrase, avec vos mots) : J'ai appris à récupérer les données envoyées par un formulaire avec `$_POST` et à utiliser `??` pour éviter les erreurs lorsque certaines valeurs sont absentes.
+
+
+###  
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

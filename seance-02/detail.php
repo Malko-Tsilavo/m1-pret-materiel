@@ -78,7 +78,6 @@
         </table>
     </main>
 
-    <!-- Pied de page -->
     <footer class="border-top text-center text-muted py-3">
         <p class="mb-0">© 2026 ITUniversity</p>
     </footer>
