@@ -32,6 +32,10 @@
                         <li class="nav-item">
                             <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
                         </li>
+                        <li class="nav-item mt-2">
+                            <button class="btn btn-outline-light btn-sm" id="themeToggle">Mode sombre</button>
+                        </li>
+
                     </ul>
                 </div>
             </div>
@@ -84,6 +88,21 @@
     <footer class="border-top text-center py-3">
         <p class="mb-0">© 2026 ITUniversity</p>
     </footer>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        toggle.addEventListener('click', () => {
+            if (body.getAttribute('data-bs-theme') === 'dark') {
+                body.setAttribute('data-bs-theme', 'light');
+                toggle.textContent = 'Mode sombre';
+            } else {
+                body.setAttribute('data-bs-theme', 'dark');
+                toggle.textContent = 'Mode clair';
+            }
+        });
+    </script>
 
 </body>
 

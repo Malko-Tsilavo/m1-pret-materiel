@@ -38,7 +38,7 @@ Une ligne par étape, remplie pendant le travail.
 | 10:00 | 3 | Habillage bootstrap de `formulaire.html` complété selon les consignes donné | Difficulté dans l’alignement des dates sur une même ligne malgré l’utilisation de col-6 | Après lecture et test insisté découverte de l’oublie de row dans un col |
 | 10:54 | 4 | Test du responsive des pages `formulaire.html et liste.html` | Aucune difficulté majeure grâce au temps passé sur l’exercice 3 | Les pages sont bien responsive  |
 | 11:11 | 5 | Construction de la page `detail.html` | La difficulté était dans la mise en place des cards et des éléments à l'intérieurs | Insistance avec lecture de la documentation et des test avec l’utilisation de gap et de justify-content-between |
-|  | 6 |  |  |  |
+| 11:36 | 6 | Changement du style | Nécessitant plus d’information sur la propriété`data-bs-theme` | Recherche sur la propriété `data-bs-theme` |
 
 ### Questions posées par le TP
 
@@ -69,19 +69,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Test de la navbar dans le navigateur en réduisant la largeur de l'écran pour vérifier le fonctionnement du menu toggle.  
 - **Apprentissage** (une phrase, avec vos mots) : J'ai appris que `navbar-expand-lg` était beaucoup plus approprié pour une meilleur expansive d’une navbar et que `data-bs-toggle="collapse"` et `data-bs-target="#navbarMenu"`, permettent d’ouvrir et de refermer les différents liens en ciblant avec  l'`id="navbarMenu"`. 
 
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 4\. Erreurs et corrections
@@ -93,15 +80,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 | Difficulté à rendre la navbar responsive et à mettre en place le toggle d'ouverture et de fermeture | Mauvaise compréhension de `navbar-expand` et du fonctionnement du toggle Bootstrap | Ajout de `navbar-expand-lg` et recherches approfondies sur l'utilisation du toggle | Bien comprendre les classes responsives de Bootstrap et le fonctionnement de `navbar-toggler` avec `collapse` |
 | Difficulté à aligner les deux champs de date sur une même ligne malgré l'utilisation de `col-6` | Oubli de la classe `row` pour organiser correctement les colonnes | Ajout de `row` autour des deux colonnes contenant les champs de date | Toujours placer les colonnes Bootstrap (`col-*`) dans une ligne (`row`) pour respecter le système de grille |
 | Difficulté à organiser les cards et à aligner correctement les éléments qu'elles contiennent dans `detail.html` | Méconnaissance de certaines classes Bootstrap de mise en page, notamment `gap` et `justify-content-between` | Lecture de la documentation et réalisation de plusieurs tests avec `gap` et `justify-content-between` pour améliorer l'espacement et l'alignement des éléments | Approfondir la compréhension des classes Flexbox de Bootstrap, notamment `d-flex`, `gap` et `justify-content-between`, afin de mieux organiser les éléments dans les cards |
+| Difficulté à modifier l'apparence générale du thème Bootstrap | Manque de connaissances sur le fonctionnement de l'attribut `data-bs-theme` et son utilisation pour gérer les thèmes clair et sombre | Recherche dans la documentation Bootstrap afin de comprendre son fonctionnement et son application sur les éléments HTML | Approfondir la connaissance des attributs de personnalisation Bootstrap, notamment `data-bs-theme`, pour mieux gérer les thèmes clair et sombre |
 
 ---
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : C  
+- **Démarche suivie** : Ajout d’un bouton de mode puis créer un addEventListener click tel qu’on récuperera avec getAttribute dans le body, la valeur de data-bs-theme et modifier en light ou dark selon sa valeur.  
 - **Résultat** (captures dans `journal/seance-01/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : Le thème choisi n'est pas conservé après le rechargement et ne modifie que la couleur du fonds et non le reste des éléments html.
 
 ---
 
