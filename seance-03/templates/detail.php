@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/inc/db.php';
+require __DIR__ . '/../src/db.php';
 
 $pdo = connecter();
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -31,9 +31,8 @@ if ($equipement['etat'] === 'Disponible') {
 } else {
     $couleur = 'bg-secondary';
 }
-$pageActive = 'detail'; $titrePage = 'Détail équipement | PrÃªt de matériel'; include __DIR__ . '/inc/header.php'; ?>
+$pageActive = 'detail'; $titrePage = 'Détail équipement | Prêt de matériel'; ob_start(); ?>
 
-    <main class="container mt-5">
         <a href="liste.php" class="text-decoration-none mb-3 d-inline-block">â† Retour Ã  la liste</a>
 
         <div class="card mb-4">
@@ -74,6 +73,4 @@ $pageActive = 'detail'; $titrePage = 'Détail équipement | PrÃªt de matériel
                 </table>
             </div>
         <?php endif; ?>
-    </main>
-
-    <?php include __DIR__ . '/inc/footer.php'; ?>
+    <?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>

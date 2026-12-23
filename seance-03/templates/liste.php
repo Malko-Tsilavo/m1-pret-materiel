@@ -1,5 +1,5 @@
 <?php
-    require __DIR__ . '/inc/db.php';
+    require __DIR__ . '/../src/db.php';
 
     $pdo = connecter();
     $q = trim($_GET['q'] ?? '');
@@ -27,9 +27,9 @@
     $stmt = $pdo->prepare($sql);
     $stmt->execute($param);
     $equipements = $stmt->fetchAll();
-$pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; include __DIR__ . '/inc/header.php'; ?>
+    
+    $pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; ob_start(); ?>
 
-    <main class="container mt-5">
         <h2 class="mb-4">Équipements</h2>
 
         <form method="GET" action="liste.php" class="mb-4">
@@ -100,6 +100,4 @@ $pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; include
                 </tbody>
             </table>
         </div>
-    </main>
-
-<?php include __DIR__ . '/inc/footer.php'; ?>
+<?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>

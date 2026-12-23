@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/inc/db.php';
+require __DIR__ . '/../src/db.php';
 
 $pdo = connecter();
 
@@ -107,9 +107,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
-$pageActive = 'formulaire'; $titrePage = 'Nouveau prêt | Prêt de matériel'; include __DIR__ . '/inc/header.php'; ?>
+$pageActive = 'formulaire'; $titrePage = 'Nouveau prêt | Prêt de matériel'; ob_start(); ?>
 
-    <main class="container mb-5 mt-5 pt-3">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
                 <h2 class="mb-4">Nouveau prêt</h2>
@@ -168,6 +167,4 @@ $pageActive = 'formulaire'; $titrePage = 'Nouveau prêt | Prêt de matériel'; i
                 </form>
             </div>
         </div>
-    </main>
-
-    <?php include __DIR__ . '/inc/footer.php'; ?>
+    <?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
