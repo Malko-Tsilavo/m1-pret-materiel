@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002552 |
 | **Nom et prénom** | RAMILISON Malko Tsilavo |
 | **Date** | 23/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 03:45 |
 | **Dépôt public** | [https\://github.com/Malko-Tsilavo/m1-pret-materiel.git](https://github.com/Malko-Tsilavo/m1-pret-materiel.git) |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | Partie 7: accomplie avec le reste |
 | **Système et version de PHP** | Windows et PHP 8.4.29 |
 
 ---
@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 16:00 | 3 | Mise en place de la nouvelle architecture avec `helpers.php`, `actions.php`, `router.php`, `routes.php` et les templates. Création des fonctions communes (`e()`, `url()`, `vue()`, `rediriger()`, `erreur()` et `chemin_courant()`). Préparation des actions pour l'accueil, la liste, le détail et le formulaire. Adaptation de la navigation pour identifier la page active à partir de l'URL. Mise à jour de `init.php` pour utiliser `src/db.php`. | Compréhension du fonctionnement du routeur et des expressions régulières pour reconnaître les URL dynamiques, notamment `/equipements/{id}`. Difficulté à comprendre le rôle des parenthèses dans `(\d+)` et pourquoi utiliser `preg_match()`. Adaptation des anciennes pages à la séparation entre traitements et affichage. | Utilisation de `preg_match('#^/equipements/(\d+)$#', $chemin)` pour reconnaître une fiche d'équipement et capturer son identifiant. Centralisation des traitements dans `actions.php`, des affichages dans les templates et des éléments communs dans `layout.php`. Utilisation de `vue()` pour intégrer chaque gabarit dans la mise en page commune. |
 | 17:32 | 4 | Test des routers | Aucun problème | Aucun |
 | 17:55 | 5 | Exposition de la base | Aucun problème  | Aucun |
-|  | 6 |  |  |  |
+| 20:10 | 6 | Redefinition des routes sous la forme `/equipements/{id}` et construire le motif régulier automatiquement dans le routeur | La façon de récuperer chaque élements caractère ou élements spécial de l’url comme avec ‘\_’ ou ‘{}’ et le reste  | Utiliser /\\{(\[a-zA-Z\_\]\[a-zA-Z0-9\_\]\*)\\}/ avec preg\_match\_all pour l’isolation  |
 
 ### Questions posées par le TP
 
@@ -125,8 +125,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : Relecture de la fonction `vue()` et vérification de la correspondance entre les variables `$contenu` et `$titre` dans `layout.php`.  
 - **Apprentissage (une phrase, avec vos mots)** : J'ai compris comment récupérer le contenu HTML d'un template en mémoire avec `ob_start()` et `ob_get_clean()` pour l'intégrer ensuite dans un layout commun.
 
-
-  
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -152,47 +150,49 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
-**1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
+**1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**  
+Le point d'entrée unique est le fichier `public/index.php` qui permet de protéger l’accès au page.php permettant évitant l’exposition de donnée. 
 
-**2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
+**2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**  
+ `public/` est le dossier exposé car il est dans le répertoire racine. 
 
-**3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
+**3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**  
+`$_SERVER['REQUEST_URI']` contient l'URI demandée par le navigateur et on l’isole avec    
+isoler avec parse\_url
 
-**4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
+**4\. Quelle différence entre une erreur 404 et une erreur 405 ?**  
+**404:** la route demandée n'existe pas.  
+**405:** la route existe, mais la méthode HTTP utilisée n'est pas autorisée pour cette route.
 
-**5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
+**5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**  
+`ob_start()` démarre la mise en tampon de sortie afin de capturer le HTML généré par le template.  
+`ob_get_clean()` récupère ce HTML sous forme de chaîne de caractères et arrête le tampon.  
+Le contenu récupéré est ensuite transmis au layout via `$contenu`
 
-**6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
+**6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**  
+Certaines parties du code sont répétées dans plusieurs fonctions.  
+Ajouter une nouvelle page peut demander de modifier plusieurs fichiers.
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
+- **Une notion maintenant claire** : Comment organiser et séparer chaque pages pour une meilleur  architecture et diminution de répétition  
+- **Une notion encore floue** : Encore du mal dans la manipulation des urls  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois limites de mon code actuel (pour la séance 4\)** : 1\. 2\. 3\.  
-- **Question à poser en début de séance 4** :
+- **Part du travail assistée par l'IA** (estimation en %) : 35%  
+- **Trois limites de mon code actuel (pour la séance 4\)** :   
+- 1.Il n’y a pas de contrôle d’accès : toute personne peut consulter les prêts et en enregistrer un  
+-  2.Les équipements ne peuvent pas être ajoutés, modifiés ou supprimés depuis l’application  
+-  3.Les données affichées ne peuvent pas être exportées dans un fichier  
+    
+- **Question à poser en début de séance 4** :  
+  Est ce qu’il est possible que nous allons parler d’exportation?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
-
----
-
-## 10\. Liste de contrôle avant rendu
-
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public  
-- [ ] Captures dans `journal/seance-03/captures/`  
-- [ ] Sources placées dans `seance-03/`, commits poussés  
-- [ ] Tag `seance-03` créé et poussé
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | X | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | X | ☐ |
+| Organiser du code en plusieurs fic
