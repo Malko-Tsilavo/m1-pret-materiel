@@ -5,11 +5,11 @@
 | **Numéro ETU** | ETU002552 |
 | **Nom et prénom** | RAMILISON Malko Tsilavo |
 | **Date** | 22/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 3 heures 15 |
 | **Dépôt public** | [https\://github.com/Malko-Tsilavo/m1-pret-materiel.git](https://github.com/Malko-Tsilavo/m1-pret-materiel.git) |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
-| **Système et version de PHP** |  |
+| **Dernier commit** | Fin de séance 2 |
+| **Système et version de PHP** | Windows et PHP 8.4.29 |
 
 ---
 
@@ -215,46 +215,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
-**1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+**1\. Différence entre GET et POST, avec un usage de chacun dans l'application**  
+**GET** est surtout destiné à la redirection ou à la récupération d’informations dans la base de données alors que **POST** est surtout utilisé pour le traitement et envoie de données.
 
-**2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+**2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**  
+Une requête préparée permet de prévenir contre les risques d’attaque d’injection SQL.
 
-**3\. Rôle de `htmlspecialchars`, et faille évitée**
+**3\. Rôle de `htmlspecialchars`, et faille évitée**  
+il permet de convertir les caractères spéciaux en html permet de prévenir les failles XSS
 
-**4\. Pourquoi rediriger après un POST réussi ?**
+**4\. Pourquoi rediriger après un POST réussi ?**  
+Il faut rediriger après un POST réussi pour pouvoir observer les résultats de l’opération effectué.
 
-**5\. Différence entre `include` et `require`**
+**5\. Différence entre `include` et `require`**  
+**`include`** ne donne que des avertissement mais continue l’opération alors que **`require`** stop directement en cas d’erreur.
 
-**6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+**6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**  
+Rends plus difficile à maintenir   
+Risque de répétition du même code dans d’autre fichier
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
+- **Une notion maintenant claire** : Construction dynamique de requête avec pdo avec filtres de recherche  
+- **Une notion encore floue** : Encore des difficultés dans la gestion d’erreur en cas d’échec de requête  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) : 40  
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
+- Ouverture d'une connexion à la base de données pour chaque page.  
+- Répétition des requêtes SQL de récupération des équipements dans plusieurs pages.  
+- Répétition des conditions de validation des paramètres `id` récupérés depuis l'URL dans les pages concernées.  
+    
+    
+    
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | X |
+| Connexion et requêtes avec PDO | ☐ | ☐ | X | ☐ |
+| Requêtes préparées | ☐ | ☐ | X | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | X | ☐ |
+| Échappement et failles XSS | ☐ | X | ☐ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-02/` du dépôt public  
+- [x] Captures dans `journal/seance-02/captures/`  
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [x] Tag `seance-02` créé et poussé
