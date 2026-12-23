@@ -1,4 +1,3 @@
-
 <?php
 require __DIR__ . '/inc/db.php';
 
@@ -7,7 +6,7 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if ($id === false || $id === null || $id <= 0) {
     http_response_code(404);
-    exit('Erreur 404 : Ã©quipement introuvable.');
+    exit('Erreur 404 : équipement introuvable.');
 }
 
 $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
@@ -16,7 +15,7 @@ $equipement = $stmt->fetch();
 
 if (!$equipement) {
     http_response_code(404);
-    exit('Erreur 404 : Ã©quipement introuvable.');
+    exit('Erreur 404 : équipement introuvable.');
 }
 
 $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
@@ -25,15 +24,14 @@ $prets = $stmt->fetchAll();
 
 if ($equipement['etat'] === 'Disponible') {
     $couleur = 'bg-success';
-} elseif ($equipement['etat'] === 'PrÃªtÃ©') {
+} elseif ($equipement['etat'] === 'PrÃªté') {
     $couleur = 'bg-warning text-dark';
 } elseif ($equipement['etat'] === 'En panne') {
     $couleur = 'bg-danger';
 } else {
     $couleur = 'bg-secondary';
 }
-?>
-<?php $pageActive = 'detail'; $titrePage = 'DÃ©tail Ã©quipement | PrÃªt de matÃ©riel'; include __DIR__ . '/inc/header.php'; ?>
+$pageActive = 'detail'; $titrePage = 'Détail équipement | PrÃªt de matériel'; include __DIR__ . '/inc/header.php'; ?>
 
     <main class="container mt-5">
         <a href="liste.php" class="text-decoration-none mb-3 d-inline-block">â† Retour Ã  la liste</a>
@@ -51,15 +49,15 @@ if ($equipement['etat'] === 'Disponible') {
         <h3 class="h5 mb-3">Historique des prÃªts</h3>
 
         <?php if (empty($prets)): ?>
-            <div class="alert alert-info">Aucun prÃªt enregistrÃ© pour cet Ã©quipement.</div>
+            <div class="alert alert-info">Aucun prÃªt enregistré pour cet équipement.</div>
         <?php else: ?>
             <div class="table-responsive">
                 <table class="table table-striped table-hover">
                     <thead>
                         <tr>
                             <th scope="col">Nom</th>
-                            <th scope="col">Date dÃ©but emprunt</th>
-                            <th scope="col">Date retour prÃ©vu</th>
+                            <th scope="col">Date début emprunt</th>
+                            <th scope="col">Date retour prévu</th>
                             <th scope="col">Date retour effective</th>
                         </tr>
                     </thead>
@@ -69,7 +67,7 @@ if ($equipement['etat'] === 'Disponible') {
                                 <td><?= e($pret['emprunteur']) ?></td>
                                 <td><?= e($pret['date_sortie']) ?></td>
                                 <td><?= e($pret['date_retour_prevue']) ?></td>
-                                <td><?= $pret['date_retour_effective'] ? e($pret['date_retour_effective']) : 'Non retournÃ©' ?></td>
+                                <td><?= $pret['date_retour_effective'] ? e($pret['date_retour_effective']) : 'Non retourné' ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

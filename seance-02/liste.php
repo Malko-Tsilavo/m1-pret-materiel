@@ -1,22 +1,50 @@
-﻿<?php
+<?php
     require __DIR__ . '/inc/db.php';
 
     $pdo = connecter();
     $q = trim($_GET['q'] ?? '');
+    $etat = trim($_GET['etat'] ?? '');
+    $param = [];
+    $sql = 'SELECT * FROM equipements';
+    $conditions = [];
 
-    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
-    $stmt->execute(['%' . $q . '%']);
+    if ($q !== '') {
+        $conditions[] = 'designation LIKE ?';
+        $param[] = '%' . $q . '%';
+    }
+
+    if ($etat !== '') {
+        $conditions[] = 'etat = ?';
+        $param[] = $etat;
+    }
+
+    if (!empty($conditions)) {
+        $sql .= ' WHERE ' . join(' AND ', $conditions);
+    }
+
+    $sql .= ' ORDER BY reference';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($param);
     $equipements = $stmt->fetchAll();
-?>
-
-<?php $pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; include __DIR__ . '/inc/header.php'; ?>
+$pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; include __DIR__ . '/inc/header.php'; ?>
 
     <main class="container mt-5">
         <h2 class="mb-4">Équipements</h2>
 
         <form method="GET" action="liste.php" class="mb-4">
-            <div class="input-group">
-                <input type="search" name="q" class="form-control" placeholder="Rechercher un équipement..." value="<?= e($q) ?>">
+            <div class="d-flex row">
+                <div class="col-md-6">
+                    <input type="search" name="q" class="form-control" placeholder="Rechercher un équipement..." value="<?= e($q) ?>">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <select class="form-select" id="etat" name="etat" required>
+                        <option value="Disponible" <?= $etat === 'Disponible' ?>>Disponible</option>
+                        <option value="Prêté" <?= $etat === 'Prêté' ?>>Prêté</option>
+                        <option value="En panne" <?= $etat === 'En panne' ?>>En panne</option>
+                    </select>
+                </div>
+
                 <button type="submit" class="btn btn-primary">Rechercher</button>
             </div>
         </form>
@@ -75,14 +103,3 @@
     </main>
 
 <?php include __DIR__ . '/inc/footer.php'; ?>
-$sql = "SELECT * FROM equipements WHERE designation = '$q' ORDER BY reference";
-
-$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference')
-
-<?= $pret['emprunteur'] ?>
-
-<script>alert('XSS')</script>
-
-<?= e($pret['emprunteur']) ?>
-
-<?= $pret['emprunteur'] ?>
