@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 14:20 | 1 | Observation des requêtes et complément de fonction de normalisation d’url et restructuration de variable et ajustement d’ouverture de fonction | Lors des test de la fonction de normalisation les urls equipement et equipement/ n’ont pas donnée la réponse exigée  | Remplacer  parse\_url par la fonction de normalisation chemin\_courant |
-|  | 2 |  |  |  |
+| 14:52 | 2 | Mises en place d’un routeur avec complétion de routes, de fonction dans router et de l’index | La complétion des fonction dans routes et de router avec la tâche demandé pour l’index | Des recherches sur le net pour la fonction spécifique effectuant la tâche décrit et relecture multiple pour compréhension dans index |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -56,7 +56,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : **`...`** dans **`$action(...)`**  s’occupe de la séparation et du traitement individuel dans la liste. Distinguer **404** et **405** pour prévenir avec 404 que la méthode est inexistante et 405 que la méthode existe mais la méthode n’est pas autorisée. Convertir les paramètres en entier  permet de garantir que les identifiants numériques sont bien entiers avant de les transmettre aux actions.   
+> 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -99,13 +100,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : 2,, niveau 2  
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes un échec pour la recherche aucun qui ne réponds vraiment à la question  
+- **Prompt envoyé** : Pour un url de ce style '\#^/\$\#', comment faire si je veux ajouter un décimal?   
+- **Réponse retenue (résumé)** : Si on veut veut injecter un décimal dans ce style d’url il faut utiliser (d) et (d+) dans le cas ou il est plus grands  
+- **Réponse rejetée ou modifiée, avec la raison** : Accepté  
+- **Vérification effectuée (documentation, test, relecture du code)** : Après un test, la réponse fut concluante  
+- **Apprentissage (une phrase, avec vos mots)** : Utilisation de (d) pour ce cas de caractère
 
 ### Échange n° 2
 
