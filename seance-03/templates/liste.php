@@ -1,103 +1,43 @@
-<?php
-    require __DIR__ . '/../src/db.php';
+<h2 class="mb-4">Équipements</h2>
 
-    $pdo = connecter();
-    $q = trim($_GET['q'] ?? '');
-    $etat = trim($_GET['etat'] ?? '');
-    $param = [];
-    $sql = 'SELECT * FROM equipements';
-    $conditions = [];
-
-    if ($q !== '') {
-        $conditions[] = 'designation LIKE ?';
-        $param[] = '%' . $q . '%';
-    }
-
-    if ($etat !== '') {
-        $conditions[] = 'etat = ?';
-        $param[] = $etat;
-    }
-
-    if (!empty($conditions)) {
-        $sql .= ' WHERE ' . join(' AND ', $conditions);
-    }
-
-    $sql .= ' ORDER BY reference';
-
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($param);
-    $equipements = $stmt->fetchAll();
-    
-    $pageActive = 'liste'; $titrePage = 'Équipements | Prêt de matériel'; ob_start(); ?>
-
-        <h2 class="mb-4">Équipements</h2>
-
-        <form method="GET" action="liste.php" class="mb-4">
-            <div class="d-flex row">
-                <div class="col-md-6">
-                    <input type="search" name="q" class="form-control" placeholder="Rechercher un équipement..." value="<?= e($q) ?>">
-                </div>
-                <div class="col-md-6 mb-3">
-                    <select class="form-select" id="etat" name="etat" required>
-                        <option value="Disponible" <?= $etat === 'Disponible' ?>>Disponible</option>
-                        <option value="Prêté" <?= $etat === 'Prêté' ?>>Prêté</option>
-                        <option value="En panne" <?= $etat === 'En panne' ?>>En panne</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn btn-primary">Rechercher</button>
-            </div>
-        </form>
-
-        <div class="table-responsive">
-            <table class="table table-striped">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Référence</th>
-                        <th>Désignation</th>
-                        <th>État</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                <?php if (empty($equipements)): ?>
-                <tr>
-                    <td colspan="4" class="text-center text-muted">
-                        Aucun équipement
-                    </td>
-                </tr>
-                <?php else: ?>
-                    <?php foreach ($equipements as $eq): ?>
-                    <tr>
-                        <td><?php echo e($eq['reference']) ?></td>
-                        <td><?php echo e($eq['designation']) ?></td>
-                        <td>
-                            <?php
-                                if ($eq['etat'] === 'Disponible') {
-                                    $couleur = 'bg-success';
-                                } elseif ($eq['etat'] === 'Prêté') {
-                                    $couleur = 'bg-warning';
-                                } elseif ($eq['etat'] === 'En panne') {
-                                    $couleur = 'bg-danger';
-                                } else {
-                                    $couleur = 'bg-secondary';
-                                }
-                            ?>
-
-                            <span class="badge <?php echo $couleur ?>">
-                                <?php echo e($eq['etat']) ?>
-                            </span>
-                        </td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary"
-                            href="detail.php?id=<?php echo (int) $eq['id'] ?>">
-                                Voir
-                            </a>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-                </tbody>
-            </table>
+<form method="get" action="<?= e(url('/equipements')) ?>" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <input type="search" name="q" class="form-control" placeholder="Rechercher un équipement..." value="<?= e($q) ?>">
         </div>
-<?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
+        <div class="col-md-4">
+            <select class="form-select" name="etat">
+                <option value="">Tous les états</option>
+                <?php foreach (['Disponible', 'Prêté', 'En panne'] as $optionEtat): ?>
+                    <option value="<?= e($optionEtat) ?>" <?= $etat === $optionEtat ? 'selected' : '' ?>><?= e($optionEtat) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr><th>Référence</th><th>Désignation</th><th>État</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+        <?php if ($equipements === []): ?>
+            <tr><td colspan="4" class="text-center text-muted">Aucun équipement</td></tr>
+        <?php else: ?>
+            <?php foreach ($equipements as $eq): ?>
+                <?php $couleur = match ($eq['etat']) { 'Disponible' => 'bg-success', 'Prêté' => 'bg-warning text-dark', 'En panne' => 'bg-danger', default => 'bg-secondary' }; ?>
+                <tr>
+                    <td><?= e($eq['reference']) ?></td>
+                    <td><?= e($eq['designation']) ?></td>
+                    <td><span class="badge <?= $couleur ?>"><?= e($eq['etat']) ?></span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="<?= e(url('/equipements/' . (int) $eq['id'])) ?>">Voir</a></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>

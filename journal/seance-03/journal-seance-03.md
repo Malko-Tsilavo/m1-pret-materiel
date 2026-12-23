@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | :---- | :---- | :---- | :---- | :---- |
 | 14:20 | 1 | Observation des requêtes et complément de fonction de normalisation d’url et restructuration de variable et ajustement d’ouverture de fonction | Lors des test de la fonction de normalisation les urls equipement et equipement/ n’ont pas donnée la réponse exigée  | Remplacer  parse\_url par la fonction de normalisation chemin\_courant |
 | 14:52 | 2 | Mises en place d’un routeur avec complétion de routes, de fonction dans router et de l’index | La complétion des fonction dans routes et de router avec la tâche demandé pour l’index | Des recherches sur le net pour la fonction spécifique effectuant la tâche décrit et relecture multiple pour compréhension dans index |
-|  | 3 |  |  |  |
+| 16:00 | 3 | Mise en place de la nouvelle architecture avec `helpers.php`, `actions.php`, `router.php`, `routes.php` et les templates. Création des fonctions communes (`e()`, `url()`, `vue()`, `rediriger()`, `erreur()` et `chemin_courant()`). Préparation des actions pour l'accueil, la liste, le détail et le formulaire. Adaptation de la navigation pour identifier la page active à partir de l'URL. Mise à jour de `init.php` pour utiliser `src/db.php`. | Compréhension du fonctionnement du routeur et des expressions régulières pour reconnaître les URL dynamiques, notamment `/equipements/{id}`. Difficulté à comprendre le rôle des parenthèses dans `(\d+)` et pourquoi utiliser `preg_match()`. Adaptation des anciennes pages à la séparation entre traitements et affichage. | Utilisation de `preg_match('#^/equipements/(\d+)$#', $chemin)` pour reconnaître une fiche d'équipement et capturer son identifiant. Centralisation des traitements dans `actions.php`, des affichages dans les templates et des éléments communs dans `layout.php`. Utilisation de `vue()` pour intégrer chaque gabarit dans la mise en page commune. |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -61,7 +61,13 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Seul 1 seul fichier est disponible depuis le navigateur qui est le index.php seul page disponible dans le public et les ancienne page contenait  
+>   
+> 	**Accueil** : le résumé des équipements et les boutons de navigation.   
+**Liste** : le formulaire de recherche et le tableau des équipements.   
+**Formulaire** : les champs du prêt et l’affichage des erreurs.
+
+> 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -100,7 +106,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : 2,, niveau 2  
+- **Partie / niveau** : 2, niveau 2  
 - **Essai seul avant le prompt (durée, résultat)** : 10 minutes un échec pour la recherche aucun qui ne réponds vraiment à la question  
 - **Prompt envoyé** : Pour un url de ce style '\#^/\$\#', comment faire si je veux ajouter un décimal?   
 - **Réponse retenue (résumé)** : Si on veut veut injecter un décimal dans ce style d’url il faut utiliser (d) et (d+) dans le cas ou il est plus grands  
@@ -110,14 +116,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : 3, niveau 2  
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes, tentative de compréhension de vue et si il peut avoir une utilisation avec `ob_start` et `ob_get_clean`   
+- **Prompt envoyé** : Comment fonctionne `ob_start()` et `ob_get_clean()` en PHP, et comment ces fonctions permettent-elles de créer une fonction `vue()` qui récupère le contenu d'un template avant de l'intégrer dans un layout ?  
+- **Réponse retenue (résumé)** : `ob_start()` démarre la mise en tampon de sortie et capture le HTML généré par le template. `ob_get_clean()` récupère ce contenu sous forme de chaîne de caractères puis arrête le tampon. Cette chaîne est ensuite transmise au layout pour afficher la page complète.  
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune modification majeure. La fonction `vue()` a été adaptée pour utiliser `$contenu` et `$titre` afin de respecter les variables attendues par `layout.php`.  
+- **Vérification effectuée (documentation, test, relecture du code)** : Relecture de la fonction `vue()` et vérification de la correspondance entre les variables `$contenu` et `$titre` dans `layout.php`.  
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris comment récupérer le contenu HTML d'un template en mémoire avec `ob_start()` et `ob_get_clean()` pour l'intégrer ensuite dans un layout commun.
 
+
+  
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
