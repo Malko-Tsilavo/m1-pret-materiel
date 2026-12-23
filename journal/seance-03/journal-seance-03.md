@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 14:52 | 2 | Mises en place d’un routeur avec complétion de routes, de fonction dans router et de l’index | La complétion des fonction dans routes et de router avec la tâche demandé pour l’index | Des recherches sur le net pour la fonction spécifique effectuant la tâche décrit et relecture multiple pour compréhension dans index |
 | 16:00 | 3 | Mise en place de la nouvelle architecture avec `helpers.php`, `actions.php`, `router.php`, `routes.php` et les templates. Création des fonctions communes (`e()`, `url()`, `vue()`, `rediriger()`, `erreur()` et `chemin_courant()`). Préparation des actions pour l'accueil, la liste, le détail et le formulaire. Adaptation de la navigation pour identifier la page active à partir de l'URL. Mise à jour de `init.php` pour utiliser `src/db.php`. | Compréhension du fonctionnement du routeur et des expressions régulières pour reconnaître les URL dynamiques, notamment `/equipements/{id}`. Difficulté à comprendre le rôle des parenthèses dans `(\d+)` et pourquoi utiliser `preg_match()`. Adaptation des anciennes pages à la séparation entre traitements et affichage. | Utilisation de `preg_match('#^/equipements/(\d+)$#', $chemin)` pour reconnaître une fiche d'équipement et capturer son identifiant. Centralisation des traitements dans `actions.php`, des affichages dans les templates et des éléments communs dans `layout.php`. Utilisation de `vue()` pour intégrer chaque gabarit dans la mise en page commune. |
 | 17:32 | 4 | Test des routers | Aucun problème | Aucun |
-|  | 5 |  |  |  |
+| 17:55 | 5 | Exposition de la base | Aucun problème  | Aucun |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -93,10 +93,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4\. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour** `/pret.sqlite` **avec la base dans** `public/` :. La base SQLite est accessible directement et est téléchargée automatiquement.  
+- **Codes obtenus pour** `/src/db.php`**,** `/templates/layout.php`**,** `/data/pret.sqlite` **avec la base remise dans** `data/` : 404 Not Found pour les trois adresses.  
+- **Explication du risque** : si la base de données est placée dans le dossier public, un utilisateur peut la télécharger et accéder aux informations qu'elle contient. Cela peut exposer les données de l'application.  
+- **Règle d'architecture retenue** : les fichiers de configuration, de gestion de connexion, les mots de passe et les bases de données doivent être conservés en dehors du dossier public seuls les fichiers nécessaires web doivent être placés dans `public/`.
+
 
 ---
 
