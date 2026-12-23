@@ -36,8 +36,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:30 | 3 | Création de la page `formulaire.php` avec récupération et validation des données POST, vérification du paramètre d'URL, enregistrement du prêt dans la base de données et redirection après validation. | Difficulté à comprendre le traitement des données POST, la validation des champs et la gestion des transactions PDO. | Recherche dans la documentation PHP sur `$_POST`, PDO et les transactions. Pour vérifier le paramètre d'URL, découverte de `filter_var()`, ce qui a permis de |
 | 21:05 | 4 | Création de `detail.php` avec affichage des informations et de l'historique des prêts, gestion des erreurs 404 et bouton d'emprunt conditionne | Aucune grâce au bases de l’exercices précédents | Aucune |
 | 21:15 | 5 | Création de `inc/header.php` et `inc/footer.php` pour factoriser les éléments HTML communs, avec gestion du titre dynamique et des liens actifs de la navigation. | Difficulté à rendre le header réutilisable sans dupliquer le code, notamment pour adapter le titre et le lien actif selon la page, ainsi qu'à connaître les bonnes pratiques de sécurité et d'accessibilité. | Utilisation de `include` avec `__DIR__`, des variables `$titrePage` et `$pageActive`, de l'opérateur ternaire pour gérer `active` et `aria-current="page"`, ainsi que de `htmlspecialchars()` pour sécuriser l'affichage du titre. |
-| 23:10 | 6 | Test de fails de sécurité XMS et injection sql avec ajout de barre de recherche pour désignation équipements | Aucune difficulté | Aucune |
-|  | 7 |  |  |  |
+| 23:00 | 6 | Test de fails de sécurité XMS et injection sql avec ajout de barre de recherche pour désignation équipements | Aucune difficulté | Aucune |
+| 09:20 | 7 | Étendre la recherche de la liste : désignation et état, combinables, requête préparée | Comment réussir à gérer le cas ou l’une des paramètre désignation ou état n’est pas présent | Utiliser un tableau de paramètre et condition qui aidera à gérer organiser la requête |
 
 ### Questions posées par le TP
 
@@ -177,28 +177,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 6
 
 - **Partie / niveau** : 4, niveau 2  
-- **Essai seul avant le prompt** (durée, résultat) : 5 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.  
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.  
 - **Prompt envoyé** : Quelles sont les bonnes pratiques de sécurité et d'accessibilité à respecter lorsqu'on affiche des variables PHP dans un header partagé, notamment avec `htmlspecialchars()` et `aria-current="page"` ?  
 - **Réponse retenue** (résumé) : Utiliser `htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8')` pour sécuriser l'affichage du titre dynamique. Utiliser `aria-current="page"` uniquement sur le lien correspondant à la page actuelle afin d'améliorer l'accessibilité.  
 - **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.  
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Consultation de la documentation PHP et vérification du code HTML généré pour le titre et les liens de navigation.  
 - **Apprentissage** (une phrase, avec vos mots) : J'ai appris à sécuriser l'affichage des données dynamiques avec `htmlspecialchars()` et à améliorer l'accessibilité de la navigation avec `aria-current`.
-
-### Échange n° 6
-
-- **Partie / niveau** : 3, niveau 2
-
--  **Essai seul avant le prompt** (durée, résultat) : 5 minutes, recherche sur les bonnes pratiques pour afficher des variables PHP dans le HTML et gérer les éléments dynamiques du header.
-
--  **Prompt envoyé** : Quelles sont les bonnes pratiques de sécurité et d'accessibilité à respecter lorsqu'on affiche des variables PHP dans un header partagé, notamment avec `htmlspecialchars()` et `aria-current="page"` ?
-
--  **Réponse retenue** (résumé) : Utiliser `htmlspecialchars($titrePage, ENT_QUOTES, 'UTF-8')` pour sécuriser l'affichage du titre dynamique. Utiliser `aria-current="page"` uniquement sur le lien correspondant à la page actuelle afin d'améliorer l'accessibilité.
-
--  **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée ou modifiée.
-
--  **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : Consultation de la documentation PHP et vérification du code HTML généré pour le titre et les liens de navigation.
-
--  **Apprentissage** (une phrase, avec vos mots) : J'ai appris à sécuriser l'affichage des données dynamiques avec `htmlspecialchars()` et à améliorer l'accessibilité de la navigation avec `aria-current`.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -216,10 +200,16 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : C  
+- **Démarche suivie** : Ajout des listes d’état, mises en places d’un tableau de paramètre et de condition pour organiser la requête selon les paramètres utilisés.  
 - **Résultat** (captures dans `journal/seance-02/captures/`) :  
 - **Limites constatées** :
+
+| La recherche par désignation ne prend pas en compte la référence de l'équipement. |
+| :---- |
+| Le filtre a besoin de choisir obligatoirement un état sur la liste seul via l'URL qu’elle n’est pas prise en compte. |
+
+- 
 
 ---
 
