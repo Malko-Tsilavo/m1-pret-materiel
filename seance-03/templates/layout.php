@@ -1,6 +1,6 @@
 
 <?php
-require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../src/config.php';
 
 $chemin = chemin_courant();
 $pageActive = '';

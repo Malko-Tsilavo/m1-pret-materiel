@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 14:20 | 1 | Observation des requêtes et complément de fonction de normalisation d’url et restructuration de variable et ajustement d’ouverture de fonction | Lors des test de la fonction de normalisation les urls equipement et equipement/ n’ont pas donnée la réponse exigée  | Remplacer  parse\_url par la fonction de normalisation chemin\_courant |
 | 14:52 | 2 | Mises en place d’un routeur avec complétion de routes, de fonction dans router et de l’index | La complétion des fonction dans routes et de router avec la tâche demandé pour l’index | Des recherches sur le net pour la fonction spécifique effectuant la tâche décrit et relecture multiple pour compréhension dans index |
 | 16:00 | 3 | Mise en place de la nouvelle architecture avec `helpers.php`, `actions.php`, `router.php`, `routes.php` et les templates. Création des fonctions communes (`e()`, `url()`, `vue()`, `rediriger()`, `erreur()` et `chemin_courant()`). Préparation des actions pour l'accueil, la liste, le détail et le formulaire. Adaptation de la navigation pour identifier la page active à partir de l'URL. Mise à jour de `init.php` pour utiliser `src/db.php`. | Compréhension du fonctionnement du routeur et des expressions régulières pour reconnaître les URL dynamiques, notamment `/equipements/{id}`. Difficulté à comprendre le rôle des parenthèses dans `(\d+)` et pourquoi utiliser `preg_match()`. Adaptation des anciennes pages à la séparation entre traitements et affichage. | Utilisation de `preg_match('#^/equipements/(\d+)$#', $chemin)` pour reconnaître une fiche d'équipement et capturer son identifiant. Centralisation des traitements dans `actions.php`, des affichages dans les templates et des éléments communs dans `layout.php`. Utilisation de `vue()` pour intégrer chaque gabarit dans la mise en page commune. |
-|  | 4 |  |  |  |
+| 17:32 | 4 | Test des routers | Aucun problème | Aucun |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -79,15 +79,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
+| `GET /` | 200 | 200 |
+| `GET /equipements/` | 200 | 200 |
+| `GET /equipements/3?q=x` | 200 | 200 |
+| `GET /equipements/999` | 404 | 404 |
+| `GET /equipements/abc` | 404 | 404 |
+| `POST /equipements` | 405 | 405 |
 | `GET /prets/3/retour` |  |  |
 | `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| `GET /index.php` | 404 | 404 |
 
 ---
 
