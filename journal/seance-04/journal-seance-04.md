@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002552 |
 | **Nom et prénom** | RAMILISON Malko Tsilavo |
 | **Date** | 28/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 02:50 |
 | **Dépôt public** | [https\://github.com/Malko-Tsilavo/m1-pret-materiel.git](https://github.com/Malko-Tsilavo/m1-pret-materiel.git) |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | Séance 4 livré avec Partie 4 à 6 effectué |
 | **Système et version de PHP** | Windows et PHP 8.4.29 |
 
 ---
@@ -40,9 +40,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 09:50 | 1 | Etablissement des modèles | Aucune | Aucune |
 | 10:20 | 2 | Complétion du chargeur automatique et point d'entrée avec les test du script dans essai.php  | Aucune | Aucune |
 | 10:40 | 3 | Complétion du cahier de charge et établissement de l’architecture Modèles, vue et controller | Aucune | Aucune |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
+| 14:00 | 4 | test des modèles sans navigateur via script | Aucune | Aucune |
+| 14:20 | 5 | Comparaison avec de séances 2 et 3 avec ajout de nouvelle règles Et verification de l’ audit des dépendances | Pas de grep \-rnE sur windows | Utilisation de Get-ChildItem |
+| 14:40 | 6 | Mises en places d’une page pour les emprunts en retards | Aucune | Aucune |
 
 ### Questions posées par le TP
 
@@ -60,7 +60,11 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse :  
+> **Les vues** : on ne vérifie pas que les pages HTML s'affichent correctement, que les données sont bien présentées ou que les formulaires fonctionnent  
+> **Les contrôleurs** : on ne vérifie pas si ils reçoivent correctement les requêtes, appellent les bons modèles et transmettent les bonnes données aux vues.  
+>   
+> 
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -72,19 +76,23 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| Nombre de vérifications écrites et nombre réussies |  |  |
-| `grep -rn "Database" app/Controllers app/Views` |  |  |
+| Nombre de vérifications écrites et nombre réussies | 10 test | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucune réponse car la base ne doit être acceder que via les controller | Oui |
 | \`grep \-rnE "echo | \<html | \<div" app/Models\` |
 | \`grep \-rnE "\$\_GET | \$\_POST" app/Models app/Views\` |  |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) |  |  |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) | Tout les codes sont conservé | Oui |
 
 ---
 
 ## 4\. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : seul le ficher Pret avec   
+  \$dureeEnJours \= $dateSortie->diff($dateRetour)-\>days;  
+  elseif (\$dateSortie && \$dureeEnJours \> 14\) { \$erreurs\['date\_retour\_prevue'\] \= 'La durée d’un prêt ne peut pas dépasser 14 jours.'; }   
 - **Même modification dans la séance 2 : fichiers concernés** :  
-- **Conclusion sur la séparation des responsabilités** :
+  La même modification aurait pris sur formulaire.php avec l’ajout de la même que fichier Pret.  
+- **Conclusion sur la séparation des responsabilités** :  
+  Bien que les changement auront été les mêmes grâce à la séparations, il est beaucoup plus faciles de se concentrer sur uniquement la validation dans la classe que de toucher au formulaire directement
 
 ---
 
@@ -92,25 +100,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- aucun usage
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -128,10 +118,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : B  
+- **Démarche suivie** Création de la fonction de récuperation des prêt en retard par rapport au 14 jours dans la classe Pret, mises en place de la page,  inclusion de la routes et mises en place de la fonction retards dans PretController  
 - **Résultat** (captures dans `journal/seance-04/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : Règle de retard pour l’instant défini en dure mais pas encore configurable
 
 ---
 
@@ -139,45 +129,62 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1\. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
+* Modèle : s’occupe du traitement des données.  
+* Vue : affiche les données dans une page.  
+* Contrôleur : reçoit les requêtes appel le bon traitement de donnée et transmet dans une vue.
+
 **2\. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-**3\. Rôle du chargeur automatique et association d'une classe à un fichier**
+* Le modèle ne doit pas dépendre des vues ni des contrôleurs.  
+* La vue ne doit pas accéder directement à la base de données ni contenir de logique métier.
 
-**4\. Pourquoi tester un modèle sans passer par le navigateur ?**
+**3\. Rôle du chargeur automatique et association d'une classe à un fichier**  
+Le chargeur automatique permet de charger les classes lorsqu'elles sont utilisées. 
 
-**5\. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
+**4\. Pourquoi tester un modèle sans passer par le navigateur ?**  
+Pour vérifier la sécurité, la restriction d’accès et le traitement des données sans interface.
+
+**5\. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**  
+Une méthode `static` appartient à la classe et peut être appelée sans créer d'objet. Exemple : `Equipement::tous()`.  
+Une méthode d'instance appartient à un objet et nécessite de créer une instance pour être appelée. Exemple : `$requete->chemin()`.
 
 **6\. Deux limites de ce MVC fait maison**
+
+* Restriction sur l’accès des routes  
+* Sécurité des API encore limitée 
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
+- **Une notion maintenant claire** : Le fonctionnement en profondeur d’un framework MVC avec la methode de créer un script de test  
+- **Une notion encore floue** :   
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** : 1\. 2\. 3\.  
+- **Part du travail assistée par l'IA** (estimation en %) : 0  
+- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** :   
+- 1\. La gestion des routes  
+- 2\. L'inspection et le nettoyage des urls  
+- 3\. L'extraction et affichage des données dans les vus   
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | X |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | X | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | X | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | X | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | X | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent  
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public  
-- [ ] Captures dans `journal/seance-04/captures/`  
-- [ ] Sources placées dans `seance-04/`, commits poussés  
-- [ ] Tag `seance-04` créé et poussé
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent  
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-04/` du dépôt public  
+- [x] Captures dans `journal/seance-04/captures/`  
+- [x] Sources placées dans `seance-04/`, commits poussés  
+- [x] Tag `seance-04` créé et poussé

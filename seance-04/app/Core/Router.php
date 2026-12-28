@@ -42,7 +42,28 @@ class Router
             return;
         }
 
-        http_response_code($chemin_connu ? 405 : 404);
-        echo $chemin_connu ? 'Méthode non autorisée.' : 'Page introuvable.';
+        $this->erreur(
+            $chemin_connu ? 405 : 404,
+            $chemin_connu ? 'Méthode non autorisée.' : 'Page introuvable.'
+        );
+    }
+
+    private function erreur(int $code, string $message): void
+    {
+        http_response_code($code);
+
+        $titre = match ($code) {
+            404 => 'Page introuvable',
+            405 => 'Méthode non autorisée',
+            default => 'Une erreur est survenue'
+        };
+
+        $chemin = '/';
+
+        ob_start();
+        require RACINE . '/app/Views/erreur.php';
+        $contenu = ob_get_clean();
+
+        require RACINE . '/app/Views/layout.php';
     }
 }

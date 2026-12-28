@@ -9,7 +9,7 @@ class Equipement
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
-        return $stmt->fetchAll();
+        return $stmt->fetch();
     }
 
      public static function tous(string $recherche = ''): array

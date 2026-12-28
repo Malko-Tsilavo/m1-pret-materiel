@@ -7,6 +7,13 @@ use App\Models\Pret;
 
 class PretController extends Controller
 {
+    public function retards(): void
+    {
+        $this->vue('retards', [
+            'prets' => Pret::enRetard()
+        ], 'Prêts en retard');
+    }
+
     public function formulaire(): void
     {
         $this->vue('formulaire', [

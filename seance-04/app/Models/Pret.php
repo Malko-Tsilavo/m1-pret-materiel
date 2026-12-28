@@ -7,6 +7,21 @@ use Throwable;
 
 class Pret
 {
+    public static function enRetard(): array
+    {
+        $stmt = Database::connexion()->prepare(
+            "SELECT p.*, e.reference, e.designation,
+                    date(p.date_sortie, '+14 days') AS date_limite
+             FROM prets p
+             JOIN equipements e ON e.id = p.equipement_id
+             WHERE p.date_retour_effective IS NULL
+               AND date(p.date_sortie, '+14 days') < :aujourdhui
+             ORDER BY date_limite ASC, p.id ASC"
+        );
+        $stmt->execute([':aujourdhui' => (new DateTimeImmutable('today'))->format('Y-m-d')]);
+        return $stmt->fetchAll();
+    }
+
     public static function deEquipement(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE equipement_id = :id AND date_retour_effective IS NULL ORDER BY id DESC LIMIT 1');
@@ -43,6 +58,8 @@ class Pret
             $erreurs['date_retour_prevue'] = 'Date de retour prévue invalide.';
         } elseif ($dateSortie && $dateRetour < $dateSortie) {
             $erreurs['date_retour_prevue'] = 'La date de retour doit être postérieure ou égale à la date de sortie.';
+        } elseif ($dateSortie && $dateSortie->diff($dateRetour)->days > 14) {
+            $erreurs['date_retour_prevue'] = 'La durée d’un prêt ne peut pas dépasser 14 jours.';
         }
 
         return $erreurs;

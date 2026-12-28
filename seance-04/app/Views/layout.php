@@ -10,6 +10,8 @@ if ($chemin === '/') {
     $pageActive = 'detail';
 } elseif ($chemin === '/prets/nouveau') {
     $pageActive = 'formulaire';
+} elseif ($chemin === '/prets/retards') {
+    $pageActive = 'retards';
 }
 ?>
 <!DOCTYPE html>
@@ -39,6 +41,9 @@ if ($chemin === '/') {
                     </li>
                     <li class="nav-item">
                         <a class="nav-link <?= $pageActive === 'formulaire' ? 'active' : '' ?>" <?= $pageActive === 'formulaire' ? 'aria-current="page"' : '' ?> href="<?= e(url('prets/nouveau')) ?>">Nouveau prêt</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $pageActive === 'retards' ? 'active' : '' ?>" <?= $pageActive === 'retards' ? 'aria-current="page"' : '' ?> href="<?= e(url('prets/retards')) ?>">Prêts en retard</a>
                     </li>
                     <li class="nav-item mt-2 mt-lg-0 ms-lg-3">
                         <button class="btn btn-outline-light btn-sm" id="themeToggle" type="button">Mode sombre</button>
