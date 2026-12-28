@@ -26,7 +26,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Notions de sécurité d'un serveur web | ☐ | X | ☐ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
-
+- 1. Rends plus difficile à maintenir   
+- 2. Risque de répétition du même code dans d’autre fichier
+- 3. 
 ---
 
 ## 2\. Journal des étapes
@@ -181,10 +183,10 @@ Ajouter une nouvelle page peut demander de modifier plusieurs fichiers.
 - **Une notion encore floue** : Encore du mal dans la manipulation des urls  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
 - **Part du travail assistée par l'IA** (estimation en %) : 35%  
-- **Trois limites de mon code actuel (pour la séance 4\)** :   
-- 1.Il n’y a pas de contrôle d’accès : toute personne peut consulter les prêts et en enregistrer un  
--  2.Les équipements ne peuvent pas être ajoutés, modifiés ou supprimés depuis l’application  
--  3.Les données affichées ne peuvent pas être exportées dans un fichier  
+- **Trois limites de mon code actuel (pour la séance 4\)** :
+- 1. Les traitements, les requêtes SQL et la validation sont trop liés dans les actions ; la séance 4 les séparera entre modèles, vues et contrôleurs.
+- 2. L’application repose sur des fonctions globales et ne dispose pas de classes organisées en espaces de noms ni de chargement automatique ; la séance 4 introduira ces éléments.
+- 3. Les modèles sont difficiles à vérifier sans passer par le navigateur ; la séance 4 ajoutera des tests automatisés exécutés séparément.
     
 - **Question à poser en début de séance 4** :  
   Est ce qu’il est possible que nous allons parler d’exportation?
