@@ -1,0 +1,19 @@
+{
+    "name": "etu002552/pret-materiel",
+    "authors": [
+        {
+            "name": "Malko-Tsilavo",
+            "email": "157007415+Malko-Tsilavo@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "*"
+    },
+     "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+    
+
+}
