@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002552 |
 | **Nom et prénom** | RAMILISON Malko Tsilavo |
 | **Date** | 30/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 02:50 |
 | **Dépôt public** | [https\://github.com/Malko-Tsilavo/m1-pret-materiel.git](https://github.com/Malko-Tsilavo/m1-pret-materiel.git) |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | Séance 06: livré avec Partie 4 à 6 effectué |
 | **Système et version de Docker** | Windows et docker 29.6.2 |
 
 ---
@@ -39,9 +39,9 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 09:00 | 1 | Test du premier conteneur | Aucune | Aucune |
 | 09:20 | 2 | Mise en place de Dockerfile et de son environnement | Aucune | Aucune |
 | 09:50 | 3 | Mise en place de docker Compose et de sa configuration | Aucune | Aucune |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
+| 11:00 | 4 | Vérification de la persistance de donnée | Aucune | Aucune |
+| 11:20 | 5 | Inspection et mesures du caches | Aucune | Aucune |
+| 11:35 | 6 | Mises en place du healthcheck | Test de l’url / une fois le healthcheck mis dans docker-compose.yml | Installation de curl dans Dockerfile |
 
 ### Questions posées par le TP
 
@@ -81,21 +81,21 @@ docker ps \-a : affiche tous les conteneurs existants, actifs ou arrêtés.
 * fi : termine la condition if.  
 * exec "\$@" : remplace le processus du script par la commande reçue en arguments, généralement la commande principale qui démarre le conteneur.
 
-  Copier `composer.json` et `composer.lock` en premier permet à Docker d'installer les dépendances dans une couche séparée tel qu’il utilise la couche contenant les dépendances au lieu de les réinstaller. À la deuxième construction sans modification, Docker utilise les étapes déjà construites dans le cache. Apache sert `public/` plutôt que la racine du projet pour des raisons de sécurité afin d’éviter de modifier ou acceder au dossier ou fichier sensible 
+  Copier `composer.json` et `composer.lock` en premier permet à Docker d'installer les dépendances dans une couche séparée tel qu’il utilise la couche contenant les dépendances au lieu de les réinstaller. À la deuxième construction sans modification, Docker utilise les étapes déjà construites dans le cache. Apache sert `public/` plutôt que la racine du projet pour des raisons de sécurité afin d’éviter de modifier ou accéder au dossier ou fichier sensible.
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse : On utilise la configuration par environnement pour permettre de partager une même valeur importantes à docker et celle des autres codes locales sans avoir à modifier les 2 en cas de changement. `docker compose down` **:** arrête et supprime les conteneurs, mais conserve les volumes et donc les données alors que `docker compose down -v` **:** supprime également les volumes.  
+> Réponse : On utilise la configuration par environnement pour permettre de partager une même valeur importantes à docker et celle des autres codes locaux sans avoir à modifier les 2 en cas de changement. `docker compose down` **:** arrête et supprime les conteneurs, mais conserve les volumes et donc les données alors que `docker compose down -v` **:** supprime également les volumes.  
 >   
 > 
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse :Docker stocke le volume `seance-06_donnees` dans `/var/lib/docker/volumes/seance-06_donnees/_data` . Les données méritant un volume sont la base `pret.sqlite`  et peut-être des fichiers à upload dans le futur.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : Si à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` **,**  on perdrait du temps car celà signifie qu’il installera des ressources déjà présentes au lieu de simplement les copier. 
 
 ---
 
@@ -116,9 +116,14 @@ docker ps \-a : affiche tous les conteneurs existants, actifs ou arrêtés.
 ## 4\. Expériences A et B (parties 4 et 5\)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  
+- Avec un volume, les prêts persistent après `down` puis `up`. Avec `down -v`, le volume est supprimé et la base est recréée. Sans volume, les données ne sont pas persistantes après suppression du conteneur.   
 - **Expérience B : durée de la 2e construction sans modification** :  
+- La deuxième construction prend **1,60 s**, contre 3,71 s  
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :  
-- **Expérience B : taille de l'image et couche la plus lourde** :
+  Après modification d'une vue, `COPY . .` et les étapes suivantes sont recalculées. Après modification de `composer.json`, `COPY composer.json composer.lock ./` ainsi que toutes les étapes suivantes, notamment `composer install`, sont recalculées.   
+    
+- **Expérience B : taille de l'image et couche la plus lourde** :  
+  La taille de l’image la plus lourde est 775 MB sur disque (196 MB de contenu). La couche la plus lourde est celle de l'image de base PHP-Apache : 365 MB. 
 
 ---
 
@@ -126,25 +131,7 @@ docker ps \-a : affiche tous les conteneurs existants, actifs ou arrêtés.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- aucun usage
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -162,56 +149,74 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : B  
+- **Démarche suivie** : Ajout de la vérification de healthcheck dans docker-compose.yml et ajout du script d’installation de curl dans Dockerfile  
 - **Résultat** (captures dans `journal/seance-06/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** :   
+  - Le healthcheck nécessite l'installation de `curl` dans l'image Docker   
+  - Le statut `healthy` ne garantit pas que toutes les fonctionnalités de l'application fonctionnent 
 
 ---
 
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
-**1\. Différence entre une image et un conteneur**
+**1\. Différence entre une image et un conteneur**  
+Une image contient les ressources et l’environnement nécessaire au développement de l’application alors qu’un conteneur est l’instance de ces image.
 
-**2\. Rôle d'un volume et exemple de donnée à y placer**
+**2\. Rôle d'un volume et exemple de donnée à y placer**  
+Le volume sert à conserver des données importantes et sensibles qui ne devraient pas être accessibles à tout public comme une base de données.
 
-**3\. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
+**3\. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**  
+L’ordre des instructions influence la durée de la construction car s' ils sont bien ordonnés les ressources déjà installées n’auront pas à être installées de nouveau mais juste copier pour une meilleur efficacité de temps.
 
-**4\. Pourquoi lire la configuration dans les variables d'environnement ?**
+**4\. Pourquoi lire la configuration dans les variables d'environnement ?**  
+On lit la configuration dans les variables d'environnement pour éviter de modifier plusieurs fichier pour une variable partagé.
 
-**5\. À quoi sert un fichier `.dockerignore` ?**
+**5\. À quoi sert un fichier `.dockerignore` ?**  
+`.dockerignore` sert à exclure des fichiers et dossiers à Docker lors de la construction d'une image.
 
 **6\. Un avantage et une limite de Docker pour un projet d'étudiant**
+
+* **Avantages:**  
+  Offre un environnement pour le développement de son application
+
+
+* **Inconvénient:**  
+  Docker est très gourmand en ressources
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** :  L’utilisation de docker pour configurer l’environnement  
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** : 1\. 2\. 3\.  
-- **Question à poser en début de séance 7** :
+- **Part du travail assistée par l'IA** (estimation en %) : 0  
+- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7\)** :   
+- 1\. Manipulation de la base de donnée via un interface pour le serveur de base de données   
+- 2\. Une sécurité plus développer dans l’accès des informations pour le serveur de base   
+- 3\. Serveur de base de donnée est plus performante pour une immense quantité de donnée  
+- **Question à poser en début de séance 7** :  
+  Lors du changement de base, faut-il aussi modifier la source locale?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | X |
+| Lire un `Dockerfile` | ☐ | ☐ | X | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | X | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | X | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | X | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public  
-- [ ] Captures dans `journal/seance-06/captures/`  
-- [ ] Sources placées dans `seance-06/`, commits poussés  
-- [ ] Tag `seance-06` créé et poussé
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`  
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-06/` du dépôt public  
+- [x] Captures dans `journal/seance-06/captures/`  
+- [x] Sources placées dans `seance-06/`, commits poussés  
+- [x] Tag `seance-06` créé et poussé

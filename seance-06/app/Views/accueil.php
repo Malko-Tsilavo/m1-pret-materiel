@@ -1,5 +1,5 @@
 <div class="text-center mb-5">
-    <h1>Prêt de matériel</h1>
+    <h1>Prêt de matériel modif</h1>
     <p class="lead">Suivez les équipements, leur disponibilité et les prêts en cours.</p>
     <a class="btn btn-primary" href="<?= e(url('/equipements')) ?>">Voir les équipements</a>
     <a class="btn btn-outline-primary" href="<?= e(url('/prets/nouveau')) ?>">Enregistrer un prêt</a>
