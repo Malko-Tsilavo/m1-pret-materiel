@@ -1,0 +1,28 @@
+<?php
+function chemin_courant(): string
+{
+    $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+    return $chemin === '/' ? '/' : rtrim($chemin, '/');
+}
+
+function e(?string $texte): string
+{
+    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function url(string $chemin = '/'): string
+{
+    return '/' . ltrim($chemin, '/');
+}
+
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    ob_start();
+    Flight::render($gabarit, $donnees);
+    $contenu = ob_get_clean();
+
+    Flight::render('layout', [
+        'contenu' => $contenu,
+        'titre' => $titre
+    ]);
+}
